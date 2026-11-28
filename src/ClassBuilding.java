@@ -1,30 +1,43 @@
-java.util.ArrayList
+import java.util.ArrayList;
+import java.util.List;
 
-public class ClassBuilding {
-    String name = ""
-    double area = 0;
-    int capacity = 0;
-    String cleanliness = "";
-    int nbPersonnages = 0;
-    ArrayList occupants = [];
-    boolean isOpen = true;
+public abstract class ClassBuilding {
+    private String name;
+    private double area;
+    private int capacity;
+    private Cleanliness cleanliness;
+    private List<Character> occupants;
+    private boolean isOpen;
 
-    public ClassBuilding(String name, double area, int capacity, String cleanliness, 
-                            int nbCharacters, ArrayList occupants, boolean isOpen){
+    public ClassBuilding(String name, double area, int capacity, String cleanliness, List<Character> occupants, boolean isOpen){
         this.name = name;
         this.area = area;
-        this.capacity = capacity;
-        this.cleanliness = cleanliness;
-        this.nbCharacters = nbCharacters;
-        this.occupants = occupants;
+        this.capacity = Math.max(0, capacity);
         this.isOpen = isOpen;
+        this.cleanliness = valueCleanliness(cleanliness);
+        this.occupants = new ArrayList<>();
+        if (occupants != null){
+            this.occupants.addAll(occupants);
+        }
+    }
+
+    private Cleanliness valueCleanliness(String value) {
+        if (value == null) {
+            return Cleanliness.BON;
+        }
+        return switch (value.trim().toLowerCase()) {
+            case "mauvais" -> Cleanliness.MAUVAIS;
+            case "correct" -> Cleanliness.CORRECT;
+            case "bon" -> Cleanliness.BON;
+            default -> Cleanliness.BON;
+        };
     }
 
     public String getName(){
         return name;
     }
 
-    public String setName(String name){
+    public void setName(String name){
         this.name = name;
     }
 
@@ -32,7 +45,7 @@ public class ClassBuilding {
         return area;
     }
 
-    public double setArea(double area){
+    public void setArea(double area){
         this.area = area;
     }
 
@@ -40,41 +53,98 @@ public class ClassBuilding {
         return capacity;
     }
 
-    public int setCapacity(int capacity){
-        this.capacity = capacity;
+    public void setCapacity(int capacity){
+        this.capacity = Math.max(0, capacity);
     }
 
-    public String getCleanliness(){
+    public Cleanliness getCleanliness(){
         return cleanliness;
     }
 
-    public String setCleanliness(String cleanliness){
-        if cleanliness in ["mauvais", "correct", "bon"]{
+    public void setCleanliness(Cleanliness cleanliness){
+        if(cleanliness != null){
             this.cleanliness = cleanliness;
         }
     }
 
-    public String getNbCharacters(){
-        return nbCharacters;
+    public int getNbCharacters(){
+        return occupants.size();
     }
 
-    public String setNbCharacters(int nbCharacters){
-        this.nbCharacters = nbCharacters;
-    }
-
-    public ArrayList getOccupants(){
+    public List<Character> getOccupants(){
         return occupants;
     }
 
-    public String setOccupant(ArrayList occupants){
-        this.occupants = occupants;
+    public void setOccupant(List<Character> occupants){
+        this.occupants = new ArrayList<>();
+        if (occupants != null){
+            this.occupants.addAll(occupants);
+        }
     }
 
     public boolean getIsOpen(){
         return isOpen;
     }
 
-    public boolean setIsOpen(boolean isOpen){
+    public void setIsOpen(boolean isOpen){
         this.isOpen = isOpen;
+    }
+
+    protected abstract boolean canHost();
+
+    protected abstract boolean canAccept(Character character);
+
+    protected abstract void performActivity(Character character);
+
+    public void informations() {
+        System.out.println("=== Bâtiment : " + name + " (" + getClass().getSimpleName() + ") ===");
+        System.out.println("Superficie : " + area + " m²");
+        System.out.println("Capacité d'accueil : " + capacity);
+        System.out.println("Propreté : " + cleanliness.getCl());
+        System.out.println("En extérieur ? : " + (isOpen ? "Oui" : "Non"));
+        System.out.println("Nombre de personnages présents : " + getNbCharacters());
+
+        if (occupants.isEmpty()) {
+            System.out.println("Occupants : personne n'est présent");
+        } else {
+            System.out.println("Occupants : ");
+            for (Object occupant : occupants) {
+                System.out.println("  - " + occupant.toString());
+            }
+        }
+    }
+
+    public void performAllActivities() {
+        for (Character occupant : occupants) {
+            performActivity(occupant);
+        }
+    }
+
+    public boolean welcome(Character character) {
+        if (character == null) {
+            return false;
+        }
+        if (!canHost() || getNbCharacters() >= capacity) {
+            System.out.println("Impossible d'accueillir " + character + " : capacité maximale atteinte.");
+            return false;
+        }
+        if (!canAccept(character)) {
+            System.out.println("Impossible d'accueillir " + character + " : type non autorisé dans " + name);
+            return false;
+        }
+
+        occupants.add(character);
+        performActivity(character);
+        return true;
+    }
+
+    public boolean maintain() {
+        if (cleanliness == Cleanliness.BON) {
+            System.out.println("Entretien inutile pour " + name);
+            return false;
+        }
+        cleanliness = Cleanliness.BON;
+        System.out.println(name + " a été entretenu.");
+        return true;
     }
 }

@@ -1,0 +1,30 @@
+import java.util.ArrayList;
+
+public class Playground extends ClassBuilding{
+
+    public Playground(String name, double area, int capacity, Cleanliness cleanliness) {
+        super(
+            name, 
+            area, 
+            capacity, 
+            cleanliness != null ? cleanliness.getCl() : "bon",
+            new ArrayList<>(),
+            true);
+    }
+
+    @Override
+    protected boolean canHost() {
+        return true;
+    }
+
+    @Override
+    protected boolean canAccept(Character character) {
+        return true;
+    }
+
+    @Override
+    protected void performActivity(Character character) {
+        System.out.println(character + " se divertit dans l'aire de jeux " + getName());
+        setCleanliness(Cleanliness.MAUVAIS);
+    }
+}
