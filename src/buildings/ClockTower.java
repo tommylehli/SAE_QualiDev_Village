@@ -59,7 +59,7 @@ public class ClockTower extends Building {
 
     @Override
     protected void performActivity(Character character) {
-        System.out.println("Personne n'entre dans ce batiment'");
+        System.out.println("Personne n'entre dans ce batiment");
         setCleanliness(Cleanliness.MAUVAIS);
     }
 }
