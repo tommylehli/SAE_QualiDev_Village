@@ -1,12 +1,116 @@
 package charac;
 
-public interface Character {
-    public void emitSound();
-    public void moveChar();
-    public void restoreChar();
-    public void restChar(int time); //en minute3
-    public void doActivity();
-    public void increaseMagic(int amount);
-    public void decreaseMagic(int amount);
-    public void eatFood(Food food);
-}
+import misc.Food;
+
+public abstract class Character {
+    private String name;
+    private Sex sex;
+    private int age;
+    private int hunger;
+    private int energy;
+    private int magic;
+
+    public Character(String name, Sex sex, int age) {
+        this.name = name;
+        this.sex = sex;
+        this.age = age;
+        this.hunger = 100;
+        this.energy = 100;
+        this.magic = 100;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Sex getSex() {
+        return sex;
+    }
+
+    public void setSex(Sex sex) {
+        this.sex = sex;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public int getHunger() {
+        return hunger;
+    }
+
+    public void setHunger(int hunger) {
+        if (hunger < this.hunger)
+            this.hunger = Math.max(hunger, 0);
+        else
+            this.hunger = Math.min(hunger, 100);
+    }
+
+    public int getEnergy() {
+        return energy;
+    }
+
+    public void setEnergy(int energy) {
+        if (energy < this.energy)
+            this.energy = Math.max(energy, 0);
+        else
+            this.energy = Math.min(energy, 100);
+    }
+
+    public int getMagic() {
+        return magic;
+    }
+
+    public void setMagic(int magic) {
+        if (magic < this.magic)
+            this.magic = Math.max(magic, 0);
+        else
+            this.magic = Math.min(magic, 100);
+    }
+
+    public void restChar(int time) {
+        //time -> en minute, multiple de 10
+        setEnergy(this.energy+(time/5));
+    }
+
+    public void increaseMagic(int amount){
+        setMagic(getMagic()+amount);
+    }
+
+    public void decreaseMagic(int amount){
+        setMagic(getMagic()-amount);
+    }
+    
+    public void increaseHunger(int amount){
+        setHunger(getHunger()+amount);
+    }
+
+    public void decreaseHunger(int amount){
+        setHunger(getHunger()-amount);
+    }
+
+    public void increaseEnergy(int amount){
+        setEnergy(getEnergy()+amount);
+    }
+
+    public void decreaseEnergy(int amount){
+        setEnergy(getEnergy()-amount);
+    }
+
+
+    public void eatFood(Food food) {
+        setHunger(food.getNutritionalValue());
+    }
+
+    public abstract void emitSound();
+    public abstract void moveChar();
+    public abstract void restoreChar();
+    }
