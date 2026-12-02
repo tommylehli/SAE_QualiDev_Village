@@ -1,3 +1,4 @@
+package buildings;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -109,7 +110,7 @@ public abstract class Building {
         } else {
             System.out.println("Occupants : ");
             for (Object occupant : occupants) {
-                System.out.println("  - " + occupant.toString());
+                System.out.println(" - " + occupant.toString());
             }
         }
     }

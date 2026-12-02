@@ -1,3 +1,4 @@
+package buildings;
 public enum Cleanliness {
     MAUVAIS("mauvais"), 
     CORRECT("correct"),
