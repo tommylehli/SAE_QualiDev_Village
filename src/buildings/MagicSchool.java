@@ -1,6 +1,8 @@
 package buildings;
 
 import java.util.ArrayList;
+import charac.Character;
+import charac.*;
 
 public class MagicSchool extends Building {
     public MagicSchool(String name, double area, int capacity, Cleanliness cleanliness) {

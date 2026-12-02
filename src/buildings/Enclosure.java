@@ -1,6 +1,8 @@
 package buildings;
 
 import java.util.ArrayList;
+import charac.Character;
+import charac.*;
 
 public class Enclosure extends Building {
     private Class<?> allowedCreatureType;

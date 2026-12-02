@@ -3,6 +3,7 @@ package buildings;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import charac.Character;
 
 public class Storage extends Building {
     private int maxTotalQuantity;

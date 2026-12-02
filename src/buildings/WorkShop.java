@@ -1,6 +1,8 @@
 package buildings;
 
 import java.util.ArrayList;
+import charac.Character;
+import charac.*;
 
 public class WorkShop extends Building{
     public WorkShop(String name, double area, int capacity, Cleanliness cleanliness) {
@@ -26,7 +28,7 @@ public class WorkShop extends Building{
         else {
             return false;
         }
-    }
+    }*
 
     @Override
     protected void performActivity(Character character) {

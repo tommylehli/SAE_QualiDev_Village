@@ -1,6 +1,7 @@
 package buildings;
 
 import java.util.ArrayList;
+import charac.Character;
 import charac.*;
 
 

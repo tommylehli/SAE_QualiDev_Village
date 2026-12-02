@@ -2,6 +2,7 @@ package buildings;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import charac.Character;
 
 public class ClockTower extends Building {
     private int totalMagic;
