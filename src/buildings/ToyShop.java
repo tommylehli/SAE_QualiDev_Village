@@ -1,6 +1,8 @@
 package buildings;
 
 import java.util.ArrayList;
+import charac.*;
+
 
 public class ToyShop extends Building {
     public ToyShop(String name, double area, int capacity, Cleanliness cleanliness) {
