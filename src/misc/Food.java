@@ -1,3 +1,5 @@
+package misc;
+
 public class Food {
     int quantityFood = 0;
     String name = "";
