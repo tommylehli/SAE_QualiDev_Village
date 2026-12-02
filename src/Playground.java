@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Playground extends ClassBuilding{
+public class Playground extends Building{
 
     public Playground(String name, double area, int capacity, Cleanliness cleanliness) {
         super(

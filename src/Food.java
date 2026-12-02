@@ -1,9 +1,9 @@
-public class ClassFood {
+public class Food {
     int quantityFood = 0;
     String name = "";
     int nutritionalValue = 0;
 
-    public ClassFood (int quantityFood, String name, int nutritionalValue){
+    public Food (int quantityFood, String name, int nutritionalValue){
         this.quantityFood = quantityFood;
         this.name = name;
         this.nutritionalValue = nutritionalValue;

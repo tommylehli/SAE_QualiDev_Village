@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class ClassBuilding {
+public abstract class Building {
     private String name;
     private double area;
     private int capacity;
@@ -9,7 +9,7 @@ public abstract class ClassBuilding {
     private List<Character> occupants;
     private boolean isOpen;
 
-    public ClassBuilding(String name, double area, int capacity, String cleanliness, List<Character> occupants, boolean isOpen){
+    public Building(String name, double area, int capacity, String cleanliness, List<Character> occupants, boolean isOpen){
         this.name = name;
         this.area = area;
         this.capacity = Math.max(0, capacity);
@@ -97,7 +97,7 @@ public abstract class ClassBuilding {
     protected abstract void performActivity(Character character);
 
     public void informations() {
-        System.out.println("=== Bâtiment : " + name + " (" + getClass().getSimpleName() + ") ===");
+        System.out.println("Bâtiment : " + name + " (" + getClass().getSimpleName() + ")");
         System.out.println("Superficie : " + area + " m²");
         System.out.println("Capacité d'accueil : " + capacity);
         System.out.println("Propreté : " + cleanliness.getCl());
