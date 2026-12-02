@@ -1,5 +1,6 @@
 package buildings;
 import java.util.ArrayList;
+import charac.Character;
 
 public class SantaHouse extends Building{
 

@@ -1,6 +1,7 @@
 package buildings;
 import java.util.ArrayList;
 import java.util.List;
+import charac.Character;
 
 public abstract class Building {
     private String name;
