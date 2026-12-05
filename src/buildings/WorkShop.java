@@ -28,11 +28,21 @@ public class WorkShop extends Building{
         else {
             return false;
         }
-    }*
+    }
 
     @Override
     protected void performActivity(Character character) {
-        System.out.println(character + " fabrique des jouets dans l'atelier " + getName());
-        setCleanliness(Cleanliness.MAUVAIS);
+        if (character instanceof ChristmasFairy worker) {
+            worker.doWork();
+            System.out.println(character.getName() + " fabrique des jouets dans l'atelier " + getName());
+            setCleanliness(Cleanliness.MAUVAIS);
+        } else if (character instanceof Elf worker) {
+            worker.doWork();
+            System.out.println(character.getName() + " fabrique des jouets dans l'atelier " + getName());
+            setCleanliness(Cleanliness.MAUVAIS);
+        } else {
+            System.out.println(character.getName() + " ne peut pas travailler dans l'atelier");
+
+        }
     }
 }
