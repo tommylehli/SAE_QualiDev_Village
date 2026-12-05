@@ -22,7 +22,12 @@ public class Elf extends Humanoid{
         increaseMagic(10);
         decreaseEnergy(10);
         decreaseHunger(5);
+    }
 
+    public void beFantastic(){
+        increaseMagic(20);
+        decreaseEnergy(15);
+        decreaseHunger(10);
     }
 
     public void doPrank(String prankName){

@@ -27,7 +27,11 @@ public class PostOffice extends Building {
 
     @Override
     protected void performActivity(Character character) {
-        System.out.println(character + " travaille dans le " + getName());
-        setCleanliness(Cleanliness.MAUVAIS);
+        if (character instanceof PostalElf worker) {
+            worker.doWork();
+            System.out.println(character.getName() + " travaille dans le " + getName());
+            setCleanliness(Cleanliness.MAUVAIS);
+        }
+        System.out.println(character.getName() + " ne peut pas travailler dans le bureau de poste");
     }
 }
