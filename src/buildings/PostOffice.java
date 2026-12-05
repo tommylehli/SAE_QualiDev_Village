@@ -31,7 +31,8 @@ public class PostOffice extends Building {
             worker.doWork();
             System.out.println(character.getName() + " travaille dans le " + getName());
             setCleanliness(Cleanliness.MAUVAIS);
+        } else {
+            System.out.println(character.getName() + " ne peut pas travailler dans le bureau de poste");
         }
-        System.out.println(character.getName() + " ne peut pas travailler dans le bureau de poste");
     }
 }

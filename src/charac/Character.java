@@ -126,7 +126,7 @@ public abstract class Character {
         }
     }
 
-    
+
 
     public abstract void emitSound();
     public abstract void moveChar();
