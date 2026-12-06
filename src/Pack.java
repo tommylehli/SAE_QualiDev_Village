@@ -1,0 +1,167 @@
+import java.util.ArrayList;
+import java.util.List;
+import charac.Lycanthrope;
+import charac.Sex;
+
+public class Pack {
+    private String name;
+    private String enclosure;
+    private AlphaCouple alphaCouple;
+    private List<Lycanthrope> lycanthropes = new ArrayList<>();
+    private int dominationFactorThreshold = -5;
+    
+    public Pack(String name, String enclosure) {
+        this.name = name;
+        this.enclosure = enclosure;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public String getEnclosure(){
+        return enclosure;
+    }
+
+    public AlphaCouple getAlphaCouple(){
+        return alphaCouple;
+    }
+
+    public List<Lycanthrope> getLycanthropes(){
+        return lycanthropes;
+    }
+
+    public void displayCharacteristics(){
+        System.out.printf("Meute [%s] à l'enclos [%s] - Effectif : %d%n", name, enclosure, lycanthropes.size());
+        if (alphaCouple != null){
+            alphaCouple.displayCharacteristics();
+        }
+    }
+
+    public void displayLycanthropes(){
+        displayCharacteristics();
+        for (Lycanthrope l : lycanthropes) {
+            l.displayCharacteristics();    //méthode de la classe Lycanthrope
+        }
+    }
+
+    public void newHierarchy(List<Lycanthrope> candidates){
+        lycanthropes.clear();
+        lycanthropes.addAll(candidates);
+
+        Lycanthrope strongestMale = null;
+        for (Lycanthrope l : lycanthropes) {
+            if(l.getSex() == Sex.MALE && l.getCategorie() == Lycanthrope.Categorie.ADULTE) {
+                if (strongestMale == null || l.getForce() > strongestMale.getForce()) {
+                    strongestMale = l;
+                }
+            }
+        }
+        if (strongestMale != null) {
+            couple(strongestMale);
+        }
+        declareSufferPain();
+    }
+
+    public void couple(Lycanthrope newMaleAlpha) {
+        Lycanthrope previousFemale = (alphaCouple != null) ? alphaCouple.getFemaleAlpha() : null;
+        DominationRank previousFemaleRank = (previousFemale != null) ? previousFemale.getRank() : null;
+
+        Lycanthrope bestFemale = null;
+        for (Lycanthrope l : lycanthropes) {
+            if (l.getSex() == Sex.FEMALE && l.getCategorie() == Lycanthrope.Categorie.ADULTE) {
+                if (bestFemale == null || l.getLevel() > bestFemale.getLevel()) {
+                    bestFemale = l;
+                }
+            }
+        }
+
+        if (bestFemale == null) {
+            bestFemale = previousFemale;
+        }
+
+        if (previousFemale != null && previousFemale != bestFemale && previousFemaleRank != null) {
+            previousFemale.setRank(previousFemaleRank);
+        }
+
+        if (newMaleAlpha != null && bestFemale != null) {
+            newMaleAlpha.setRank(DominationRank.ALPHA);
+            bestFemale.setRank(DominationRank.ALPHA);
+            this.alphaCouple = new AlphaCouple(newMaleAlpha, bestFemale);
+        }
+    }
+
+    public void initiateReproduction(boolean matingSeason){
+        if(matingSeason && alphaCouple != null){
+            alphaCouple.reproduce(this);
+        }
+    }
+
+    public void decreaseRank(){
+        for (Lycanthrope l : lycanthropes) {
+            DominationRank currentRank = l.getRank();
+            if (l.getDominationFactor() < dominationFactorThreshold && currentRank != null && currentRank != DominationRank.OMEGA) {
+                int sameSexSameRankCount = 0;
+                for (Lycanthrope other : lycanthropes) {
+                    if (other.getSex() == l.getSex() && other.getRank() == currentRank) {
+                        sameSexSameRankCount++;
+                    }
+                }
+                if (sameSexSameRankCount > 1) {
+                    l.setRank(currentRank.lowerRank());
+                }
+            }
+        } 
+    }
+
+    public void declareSufferPain(){
+        int sumForce = 0;
+        int adultCount = 0;
+
+        for (Lycanthrope l : lycanthropes) {
+            if (l.getCategorie() == Lycanthrope.Categorie.ADULTE) {
+                sumForce += l.getForce();
+                adultCount++;
+            }
+        }
+
+        if (adultCount == 0) {
+            return;
+        }
+
+        double averageForce = (double) sumForce / adultCount;
+        for (Lycanthrope l : lycanthropes) {
+            if (l.getCategorie() == Lycanthrope.Categorie.ADULTE && l.getForce() < averageForce) {
+                l.setRank(DominationRank.OMEGA);
+            }
+        }
+    }
+
+    public void addJunior(Lycanthrope junior) {
+        boolean hasOmega = false;
+        for (Lycanthrope l : lycanthropes) {
+            if(l.getRank() == DominationRank.OMEGA) {
+                hasOmega = true;
+                break;
+            }
+        }
+        if(hasOmega){
+            junior.setRank(DominationRank.GAMMA);  //méthode de la classe Lycanthrope
+        } else {
+            junior.setRank(DominationRank.OMEGA);
+        }
+        junior.attachPack(this);  //le rattacher à la meute
+        lycanthropes.add(junior);        
+    }
+
+    public void addL(Lycanthrope l){
+        if(!lycanthropes.contains(l)){
+            lycanthropes.add(l);
+            l.attachPack(this);   //méthode de la classe Lycanthrope
+        }
+    }
+
+    public void removeL(Lycanthrope l){
+        lycanthropes.remove(l);
+    }
+}
