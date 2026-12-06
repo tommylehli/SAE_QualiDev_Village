@@ -9,11 +9,13 @@ public abstract class Character {
     private int hunger;
     private int energy;
     private int magic;
+    private boolean noisy;
 
     public Character(String name, Sex sex, int age) {
         this.name = name;
         this.sex = sex;
         this.age = age;
+        this.noisy = false;
         this.hunger = 100;
         this.energy = 100;
         this.magic = 100;
@@ -81,6 +83,14 @@ public abstract class Character {
         setEnergy(this.energy+(time/5));
     }
 
+    public boolean getNoisy(){
+        return this.noisy;
+    }
+
+    public void setNoisy(boolean noisy){
+        this.noisy = noisy;
+    }
+
     public void increaseMagic(int amount){
         setMagic(getMagic()+amount);
     }
@@ -109,6 +119,14 @@ public abstract class Character {
     public void eatFood(Food food) {
         setHunger(food.getNutritionalValue());
     }
+
+    public void isNoisy(){
+        if (noisy){
+            emitSound();
+        }
+    }
+
+
 
     public abstract void emitSound();
     public abstract void moveChar();
