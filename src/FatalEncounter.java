@@ -22,7 +22,7 @@ public class FatalEncounter {
         this.random = new Random();
     }
 
-    public boolean trigger(Building building, boolean isResting, boolean isNoisy) {
+    public boolean trigger(Building building) {
         if (building == null || building.getOccupants().isEmpty()) {
             return false;
         }
@@ -44,6 +44,8 @@ public class FatalEncounter {
 
         Creature attacker = creatures.get(random.nextInt(creatures.size()));
         Humanoid victim = humanoids.get(random.nextInt(humanoids.size()));
+        boolean isResting = victim.getResting();
+        boolean isNoisy = victim.getNoisy();
 
         if (random.nextDouble() >= computeAttackChance(attacker, isResting, isNoisy)) {
             return false;
@@ -72,12 +74,7 @@ public class FatalEncounter {
         }
 
         Building chosen = buildings.get(random.nextInt(buildings.size()));
-
-        // En attendant que Humanoid ait des méthodes isResting() / isNoisy()
-        boolean isResting = random.nextBoolean();
-        boolean isNoisy = random.nextBoolean();
-
-        return trigger(chosen, isResting, isNoisy);
+        return trigger(chosen);
     }
 
     private double computeAttackChance(Creature attacker, boolean isResting, boolean isNoisy) {
