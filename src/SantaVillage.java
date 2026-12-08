@@ -13,14 +13,16 @@ public class SantaVillage {
     private final List<Character> characters;
     private final Santa santa;
     private final Random random;
+    private final FatalEncounter f;
 
-    public SantaVillage(int maxArea, int maxCapacity, Santa santa) {
+    public SantaVillage(int maxArea, int maxCapacity, Santa santa, FatalEncounter f) {
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.santa = santa;
         this.buildings = new ArrayList<>();
         this.characters = new ArrayList<>();
         this.random = new Random();
+        this.f = f;
     }
 
     public List<Building> getBuildings() {
@@ -112,7 +114,14 @@ public class SantaVillage {
             return;
         }
         Building b = buildings.get(random.nextInt(buildings.size()));
-        b.randomlyModifyCleanliness(random);   //ajouter un random dans la classe Building
+        b.randomlyModifyCleanliness();   //ajouter un random dans la classe Building
+    }
+
+    public void randomlyFatalEncounter(){
+        if (characters.isEmpty()) {
+            return;
+        }
+        f.triggerRandomInVillage(buildings);
     }
 
     public void generateRandomSounds() {
@@ -126,23 +135,6 @@ public class SantaVillage {
     public void triggerPranksterElvesPranks() {
         for (Character c : characters) {
             c.experienceRandomPrank(random);
-        }
-    }
-
-    public void triggerGrimEncounter(LycanthropeColony colony) {    //Dans la classe des rencontres funèbres ??
-        if (characters.isEmpty() || colony == null) {
-            return;
-        }
-        Character target = characters.get(random.nextInt(characters.size()));
-        if (target.isVulnerableToGrimEncounter() && colony.hasAvailableLycanthropes()) {
-            System.out.println("Rencontre funèbre : " + target.getName() + " est attaqué !");
-            characters.remove(target);
-            for (Building b : buildings) {
-                b.removeCharacter(target);
-            }
-            for (Character witness : characters) {
-                witness.modifyMagic(-15);
-            }
         }
     }
 
