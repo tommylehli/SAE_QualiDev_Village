@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
+
+import charac.DominationRank;
 import charac.Lycanthrope;
 import charac.Sex;
 
