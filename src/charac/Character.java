@@ -10,12 +10,14 @@ public abstract class Character {
     private int energy;
     private int magic;
     private boolean noisy;
+    private boolean resting;
 
     public Character(String name, Sex sex, int age) {
         this.name = name;
         this.sex = sex;
         this.age = age;
         this.noisy = false;
+        this.resting = false;
         this.hunger = 100;
         this.energy = 100;
         this.magic = 100;
@@ -80,6 +82,7 @@ public abstract class Character {
 
     public void restChar(int time) {
         //time -> en minute, multiple de 10
+        this.resting = true;
         setEnergy(this.energy+(time/5));
     }
 
@@ -89,6 +92,13 @@ public abstract class Character {
 
     public void setNoisy(boolean noisy){
         this.noisy = noisy;
+    }
+
+    public boolean getResting(){
+        return this.resting;
+    }
+    public void setResting(boolean resting){
+        this.resting = resting;
     }
 
     public void increaseMagic(int amount){
@@ -125,8 +135,6 @@ public abstract class Character {
             emitSound();
         }
     }
-
-
 
     public abstract void emitSound();
     public abstract void moveChar();
