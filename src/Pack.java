@@ -64,8 +64,9 @@ public class Pack {
     }
 
     public void couple(Lycanthrope newMaleAlpha) {
+        Lycanthrope previousMale = (alphaCouple != null) ? alphaCouple.getMaleAlpha() : null;
         Lycanthrope previousFemale = (alphaCouple != null) ? alphaCouple.getFemaleAlpha() : null;
-        DominationRank previousFemaleRank = (previousFemale != null) ? previousFemale.getRank() : null;
+        DominationRank previousMaleRank = (previousMale != null) ? previousMale.getRank() : null;
 
         Lycanthrope bestFemale = null;
         for (Lycanthrope l : lycanthropes) {
@@ -80,8 +81,8 @@ public class Pack {
             bestFemale = previousFemale;
         }
 
-        if (previousFemale != null && previousFemale != bestFemale && previousFemaleRank != null) {
-            previousFemale.setRank(previousFemaleRank);
+        if (previousFemale != null && previousFemale != bestFemale && previousMaleRank != null) {
+            previousFemale.setRank(previousMaleRank);
         }
 
         if (newMaleAlpha != null && bestFemale != null) {
@@ -138,19 +139,19 @@ public class Pack {
     }
 
     public void addJunior(Lycanthrope junior) {
-        boolean hasOmega = false;
+        boolean hasBeta = false;
         for (Lycanthrope l : lycanthropes) {
-            if(l.getRank() == DominationRank.OMEGA) {
-                hasOmega = true;
+            if(l.getRank() == DominationRank.BETA) {
+                hasBeta = true;
                 break;
             }
         }
-        if(hasOmega){
+        if(hasBeta){
             junior.setRank(DominationRank.GAMMA);  //méthode de la classe Lycanthrope
         } else {
-            junior.setRank(DominationRank.OMEGA);
+            junior.setRank(DominationRank.BETA);
         }
-        junior.attachPack(this);  //le rattacher à la meute
+        junior.attachPack(this);  //le rattacher à la meute (à mettre dans la classe Lycanthrope)
         lycanthropes.add(junior);        
     }
 

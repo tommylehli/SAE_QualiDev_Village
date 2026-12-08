@@ -17,7 +17,7 @@ public class AlphaCouple {
         return maleAlpha;
     }
 
-    public Lycanthrope getfemaleAlpha(){
+    public Lycanthrope getFemaleAlpha(){
         return femaleAlpha;
     }
 
