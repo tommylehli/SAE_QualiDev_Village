@@ -2,6 +2,7 @@ package buildings;
 import java.util.ArrayList;
 import java.util.List;
 import charac.Character;
+import java.util.Random;
 
 public abstract class Building {
     private String name;
@@ -10,6 +11,7 @@ public abstract class Building {
     private Cleanliness cleanliness;
     private List<Character> occupants;
     private boolean isOpen;
+    private Random random;
 
     public Building(String name, double area, int capacity, String cleanliness, List<Character> occupants, boolean isOpen){
         this.name = name;
@@ -149,4 +151,25 @@ public abstract class Building {
         System.out.println(name + " a été entretenu.");
         return true;
     }
+
+    public boolean randomlyModifyCleanliness(){
+        if (this.random == null) {
+            this.random = new Random();
+        }
+
+        Cleanliness[] values = Cleanliness.values();
+        if (values.length <= 1) {
+            return false;
+        }
+
+        Cleanliness current = this.cleanliness;
+        Cleanliness next;
+        do {
+            next = values[this.random.nextInt(values.length)];
+        } while (next == current);
+
+        this.cleanliness = next;
+        return true;
+    }
 }
+
