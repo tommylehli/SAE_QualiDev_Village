@@ -142,6 +142,13 @@ public abstract class Building {
         return true;
     }
 
+    public boolean removeCharacter(Character character) {
+        if (character == null) {
+            return false;
+        }
+        return occupants.remove(character);
+    }
+
     public boolean maintain() {
         if (cleanliness == Cleanliness.BON) {
             System.out.println("Entretien inutile pour " + name);

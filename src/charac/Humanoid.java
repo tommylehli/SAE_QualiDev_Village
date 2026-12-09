@@ -2,6 +2,7 @@ package charac;
 
 import java.util.ArrayList;
 import java.util.List;
+import buildings.*;
 
 
 public class Humanoid extends Character {
@@ -24,7 +25,7 @@ public class Humanoid extends Character {
     } //propre a chaque type de humanoïde
 
     @Override
-    public void moveChar() {
+    public void moveChar(Building building) {
     }
 
     @Override
