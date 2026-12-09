@@ -1,5 +1,6 @@
 package charac;
 
+import buildings.Building;
 import misc.Food;
 
 public abstract class Character {
@@ -137,6 +138,6 @@ public abstract class Character {
     }
 
     public abstract void emitSound();
-    public abstract void moveChar();
+    public abstract void moveChar(Building building);
     public abstract void restoreChar();
     }

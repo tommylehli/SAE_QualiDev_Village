@@ -117,7 +117,7 @@ public class SantaVillage {
             return;
         }
         Building b = buildings.get(random.nextInt(buildings.size()));
-        b.randomlyModifyCleanliness();   //ajouter un random dans la classe Building
+        b.randomlyModifyCleanliness();
     }
 
     public void randomlyFatalEncounter(){
@@ -137,8 +137,41 @@ public class SantaVillage {
 
     public void triggerPranksterElvesPranks() {
         for (Character c : characters) {
-            c.experienceRandomPrank(random);
+            c.experienceRandomPrank(random);   //à mettre dans la Classe Elf (lutin farceur)
         }
+    }
+
+    private int readIndex(Scanner scanner, int size) {
+        if (size <= 0 || !scanner.hasNextInt()) {
+            if (scanner.hasNext()) {
+                scanner.next();
+            }
+            System.out.println("Entrée invalide.");
+            return -1;
+        }
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+        if (choice < 1 || choice > size) {
+            System.out.println("Choix hors limites.");
+            return -1;
+        }
+        return choice - 1;
+    }
+
+    private Building selectBuilding(Scanner scanner, String prompt) {
+        if (buildings.isEmpty()) {
+            System.out.println("Aucun bâtiment dans le village.");
+            return null;
+        }
+        System.out.println(prompt);
+        for (int i = 0; i < buildings.size(); i++) {
+            System.out.println((i + 1) + ". " + buildings.get(i).getName());
+        }
+        int index = readIndex(scanner, buildings.size());
+        if (index < 0) {
+            return null;
+        }
+        return buildings.get(index);
     }
 
     public void inspectBuilding(Scanner scanner) {
@@ -156,15 +189,21 @@ public class SantaVillage {
         }
     }
 
-    public void transferCharacter(Scanner scanner) {    //à revoir car fait par IA
+    public void transferCharacter(Scanner scanner) {
         if (characters.isEmpty()) {
             System.out.println("Aucun personnage dans le village.");
             return;
         }
+        if (buildings.isEmpty()) {
+            System.out.println("Aucun bâtiment dans le village.");
+            return;
+        }
+
         System.out.println("Choisir le personnage à transférer :");
         for (int i = 0; i < characters.size(); i++) {
             System.out.println((i + 1) + ". " + characters.get(i).getName());
         }
+
         int charIndex = readIndex(scanner, characters.size());
         if (charIndex < 0) {
             return;
@@ -176,14 +215,29 @@ public class SantaVillage {
             return;
         }
 
+        Building previousBuilding = null;
         for (Building b : buildings) {
-            b.removeCharacter(c);
+            if (b.removeCharacter(c)) {
+                previousBuilding = b;
+            }
         }
+
+        if (previousBuilding == destination) {
+            destination.welcome(c);
+            c.moveChar(destination);
+            System.out.println(c.getName() + " est déjà dans " + destination.getName() + ".");
+            return;
+        }
+
         boolean success = destination.welcome(c);
         if (success) {
-            c.moveTo(destination);
+            c.moveChar(destination);
             System.out.println(c.getName() + " a été transféré vers " + destination.getName() + ".");
         } else {
+            if (previousBuilding != null) {
+                previousBuilding.welcome(c);
+                c.moveChar(previousBuilding);
+            }
             System.out.println("Transfert refusé par le bâtiment " + destination.getName() + ".");
         }
     }

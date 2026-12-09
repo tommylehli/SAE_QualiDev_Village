@@ -3,6 +3,8 @@ package charac;
 import java.util.ArrayList;
 import java.util.List;
 
+import buildings.Building;
+
 public class Creature extends Character {
     private static final List<Creature> instances = new ArrayList<>();
 
@@ -24,7 +26,7 @@ public class Creature extends Character {
     public void emitSound(){} //propre a chaque type de humanoïde
 
     @Override
-    public void moveChar(){}
+    public void moveChar(Building building){}
 
     @Override
     public void restoreChar(){}
