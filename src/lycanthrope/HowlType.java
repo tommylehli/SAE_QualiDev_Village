@@ -1,4 +1,4 @@
-package charac;
+package lycanthrope;
 
 public enum HowlType {
     PACK_BELONGING("Appartenance à une meute"),
