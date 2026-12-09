@@ -35,10 +35,10 @@ public class AlphaCouple {
     }
 
     public List<Lycanthrope> reproduce(){
-        Pack pack = maleAlpha.getPack();
-        if (maleAlpha == null || femaleAlpha == null || pack == null) {
+        if (maleAlpha == null || femaleAlpha == null) {
             return new ArrayList<>();
         }
+        Pack pack = maleAlpha.getPack();
 
         int nbJuniors = ThreadLocalRandom.current().nextInt(1, 8); // 1 to 7
         List<Lycanthrope> offspring = new ArrayList<>(nbJuniors);
