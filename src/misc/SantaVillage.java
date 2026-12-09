@@ -1,9 +1,12 @@
+package misc;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+
 import buildings.*;
 import charac.Character;
+import lycanthrope.FatalEncounter;
 import charac.*;
 
 public class SantaVillage {
