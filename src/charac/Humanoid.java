@@ -1,6 +1,5 @@
 package charac;
 
-import misc.Food;
 import java.util.ArrayList;
 import java.util.List;
 

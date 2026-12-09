@@ -1,3 +1,4 @@
+package lycanthrope;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,7 +44,7 @@ public class Pack {
     public void displayLycanthropes(){
         displayCharacteristics();
         for (Lycanthrope l : lycanthropes) {
-            l.displayCharacteristics();    //méthode de la classe Lycanthrope
+            l.displayCharacteristics();
         }
     }
 
@@ -53,7 +54,7 @@ public class Pack {
 
         Lycanthrope strongestMale = null;
         for (Lycanthrope l : lycanthropes) {
-            if(l.getSex() == Sex.MALE && l.getCategorie() == Lycanthrope.Categorie.ADULTE) {
+            if(l.getSex() == Sex.MALE && l.getCategory() == Lycanthrope.Category.ADULT) {
                 if (strongestMale == null || l.getForce() > strongestMale.getForce()) {
                     strongestMale = l;
                 }
@@ -72,7 +73,7 @@ public class Pack {
 
         Lycanthrope bestFemale = null;
         for (Lycanthrope l : lycanthropes) {
-            if (l.getSex() == Sex.FEMALE && l.getCategorie() == Lycanthrope.Categorie.ADULTE) {
+            if (l.getSex() == Sex.FEMALE && l.getCategory() == Lycanthrope.Category.ADULT) {
                 if (bestFemale == null || l.getLevel() > bestFemale.getLevel()) {
                     bestFemale = l;
                 }
@@ -96,7 +97,7 @@ public class Pack {
 
     public void initiateReproduction(boolean matingSeason){
         if(matingSeason && alphaCouple != null){
-            alphaCouple.reproduce(this);
+            alphaCouple.reproduce();
         }
     }
 
@@ -122,7 +123,7 @@ public class Pack {
         int adultCount = 0;
 
         for (Lycanthrope l : lycanthropes) {
-            if (l.getCategorie() == Lycanthrope.Categorie.ADULTE) {
+            if (l.getCategory() == Lycanthrope.Category.ADULT) {
                 sumForce += l.getForce();
                 adultCount++;
             }
@@ -134,7 +135,7 @@ public class Pack {
 
         double averageForce = (double) sumForce / adultCount;
         for (Lycanthrope l : lycanthropes) {
-            if (l.getCategorie() == Lycanthrope.Categorie.ADULTE && l.getForce() < averageForce) {
+            if (l.getCategory() == Lycanthrope.Category.ADULT && l.getForce() < averageForce) {
                 l.setRank(DominationRank.OMEGA);
             }
         }
@@ -149,18 +150,16 @@ public class Pack {
             }
         }
         if(hasBeta){
-            junior.setRank(DominationRank.GAMMA);  //méthode de la classe Lycanthrope
-        } else {
-            junior.setRank(DominationRank.BETA);
+            junior.setRank(DominationRank.GAMMA);
         }
-        junior.attachPack(this);  //le rattacher à la meute (à mettre dans la classe Lycanthrope)
+        junior.attachPack(this);
         lycanthropes.add(junior);        
     }
 
     public void addL(Lycanthrope l){
         if(!lycanthropes.contains(l)){
             lycanthropes.add(l);
-            l.attachPack(this);   //méthode de la classe Lycanthrope
+            l.attachPack(this);
         }
     }
 

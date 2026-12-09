@@ -1,3 +1,4 @@
+package misc;
 import buildings.Building;
 import charac.Character;
 

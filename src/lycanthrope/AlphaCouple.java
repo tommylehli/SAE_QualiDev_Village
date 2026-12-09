@@ -1,3 +1,4 @@
+package lycanthrope;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -33,7 +34,8 @@ public class AlphaCouple {
         }  
     }
 
-    public List<Lycanthrope> reproduce(Pack pack){
+    public List<Lycanthrope> reproduce(){
+        Pack pack = maleAlpha.getPack();
         if (maleAlpha == null || femaleAlpha == null || pack == null) {
             return new ArrayList<>();
         }
@@ -44,8 +46,8 @@ public class AlphaCouple {
         for (int i = 0; i < nbJuniors; i++) {
             Sex sex = ThreadLocalRandom.current().nextBoolean() ? Sex.MALE : Sex.FEMALE;
             int initForce = Math.max(1, (maleAlpha.getForce() + femaleAlpha.getForce()) / 2);
-            int impetuosity = ThreadLocalRandom.current().nextInt(1, 101);
-            Lycanthrope junior = new Lycanthrope(sex, Lycanthrope.Categorie.JUNIOR, initForce, impetuosity);
+            int impetuosity = ThreadLocalRandom.current().nextInt(1, 21);
+            Lycanthrope junior = new Lycanthrope("", sex, 1, Lycanthrope.Category.JUNIOR, charac.DominationRank.BETA, initForce, impetuosity, pack);
             pack.addJunior(junior);
             offspring.add(junior);
         }
