@@ -1,11 +1,12 @@
 package charac;
 
-public class ChristmasFairy extends Humanoid {
+public class ChristmasFairy extends Humanoid implements FantasticCreature{
 
     public ChristmasFairy(String name, Sex sex, int age) {
         super(name, sex, age);
     }
 
+    @Override
     public void beFantastic(){
         increaseMagic(20);
         decreaseEnergy(15);

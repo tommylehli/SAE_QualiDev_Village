@@ -2,6 +2,7 @@ package charac;
 
 import buildings.Building;
 import misc.Food;
+import java.util.Random;
 
 public abstract class Character {
     private String name;
@@ -21,7 +22,7 @@ public abstract class Character {
         this.resting = false;
         this.hunger = 100;
         this.energy = 100;
-        this.magic = 100;
+        this.magic = 0;
     }
 
     public String getName() {
@@ -134,6 +135,14 @@ public abstract class Character {
     public void isNoisy(){
         if (noisy){
             emitSound();
+        }
+    }
+
+    public void randomlyModifyState(Random random) {
+        switch (random.nextInt(3)) {
+            case 0 -> decreaseHunger(random.nextInt(20) + 1);
+            case 1 -> decreaseEnergy(random.nextInt(20) + 1);
+            default -> setNoisy(random.nextBoolean());
         }
     }
 
