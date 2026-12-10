@@ -1,4 +1,6 @@
-package charac;
+package lycanthrope;
+
+import charac.Lycanthrope;
 
 public class Howl {
     private final Lycanthrope emitter;

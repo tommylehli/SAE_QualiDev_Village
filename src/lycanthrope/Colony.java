@@ -3,8 +3,6 @@ package lycanthrope;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import charac.Howl;
-import charac.HowlType;
 import charac.Lycanthrope;
 import charac.Sex;
 
