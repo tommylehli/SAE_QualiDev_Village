@@ -147,7 +147,7 @@ public class Lycanthrope extends Creature implements FantasticCreature{
         System.out.println("Pack: " + (pack != null ? pack.getName() : "solitaire"));
     }
 
-    public boolean transformToHuman() {
+    public boolean transformToHuman(SantaVillage village) {
         System.out.println(getName() + " se transforme en humain !");
 
         double leaveChance = Math.clamp(getLevel() / 100.0, 0.1, 0.9);
@@ -157,11 +157,11 @@ public class Lycanthrope extends Creature implements FantasticCreature{
                 String packName = pack.getName();
                 pack.removeL(this); // Détache le lycanthrope et réorganise la meute si c'était un alpha
                 System.out.println(getName() + " quitte définitivement la meute " + packName + ".");
-                SantaVillage.deleteCharacter(this);
+                village.deleteCharacter(this);
 
             } else {
                 System.out.println(getName() + " quitte définitivement la colonie.");
-                SantaVillage.deleteCharacter(this);
+                village.deleteCharacter(this);
             }
             return true;
         }
