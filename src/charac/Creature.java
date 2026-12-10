@@ -24,11 +24,4 @@ public class Creature extends Character {
 
     @Override
     public void emitSound(){} //propre a chaque type de humanoïde
-
-    @Override
-    public void moveChar(Building building){}
-
-    @Override
-    public void restoreChar(){}
-
 }

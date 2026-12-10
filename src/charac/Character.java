@@ -1,6 +1,5 @@
 package charac;
 
-import buildings.Building;
 import misc.Food;
 import java.util.Random;
 
@@ -82,10 +81,8 @@ public abstract class Character {
             this.magic = Math.min(magic, 100);
     }
 
-    public void restChar(int time) {
-        //time -> en minute, multiple de 10
-        this.resting = true;
-        setEnergy(this.energy+(time/5));
+    public void restChar() {
+        setEnergy(100);
     }
 
     public boolean getNoisy(){
@@ -147,6 +144,4 @@ public abstract class Character {
     }
 
     public abstract void emitSound();
-    public abstract void moveChar(Building building);
-    public abstract void restoreChar();
     }

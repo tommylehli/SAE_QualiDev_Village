@@ -12,4 +12,9 @@ public class NorthSpirit extends Creature implements FantasticCreature{
         decreaseEnergy(15);
         decreaseHunger(10);
     }
+
+    @Override
+    public void emitSound(){
+        System.out.println("Yippee (" + this.getClass() + ")");
+    }
 }

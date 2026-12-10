@@ -11,4 +11,9 @@ public class VisitingChild extends Humanoid{
         increaseEnergy(10);
         decreaseHunger(5);
     }
+
+    @Override
+    public void emitSound(){
+        System.out.println("Waaaaaah (" + this.getClass() + ")");
+    }
 }

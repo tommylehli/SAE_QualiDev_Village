@@ -7,7 +7,6 @@ import charac.Lycanthrope;
 import charac.Sex;
 
 public class Colony {
-    private static final int DEFAULT_SIMULATION_STEPS = 6; //tours lancés dans main
     private static final double HUMAN_TRANSFORMATION_CHANCE = 0.15;
     private static final double LEAVE_PACK_CHANCE = 0.50;
 
@@ -160,13 +159,14 @@ public class Colony {
             List<Lycanthrope> members = new ArrayList<>(pack.getLycanthropes());
             for (Lycanthrope member : members) {
                 if (random.nextDouble() < HUMAN_TRANSFORMATION_CHANCE) {
-                    System.out.println(member.getName() + " se transforme en humain !");
-                    if (random.nextDouble() < LEAVE_PACK_CHANCE) {
-                        pack.removeL(member);
-                        System.out.println(member.getName()
-                                + " quitte définitivement la meute " + pack.getName() + ".");
-                    }
+                    member.transformToHuman();
                 }
+            }
+        }
+
+        for (Lycanthrope solitary : new ArrayList<>(solitaries)) {
+            if (random.nextDouble() < HUMAN_TRANSFORMATION_CHANCE && solitary.transformToHuman()) {
+                solitaries.remove(solitary);
             }
         }
     }
@@ -188,21 +188,5 @@ public class Colony {
         }
         all.addAll(solitaries);
         return all;
-    }
-
-    public static void main(String[] args) {
-        Colony colony = new Colony("Colonie du Nord");
-
-        colony.addSolitary(new Lycanthrope("Fenrir", Sex.MALE, 5, Lycanthrope.Category.ADULT, null, 80, 12, null));
-        colony.addSolitary(new Lycanthrope("Luna", Sex.FEMALE, 4, Lycanthrope.Category.ADULT, null, 70, 10, null));
-        colony.addSolitary(new Lycanthrope("Akela", Sex.MALE, 7, Lycanthrope.Category.ADULT, null, 60, 8, null));
-
-        for (int step = 1; step <= DEFAULT_SIMULATION_STEPS; step++) {
-            boolean isMatingSeason = (step % 3 == 0);
-            colony.simulateStep(step, isMatingSeason);
-        }
-
-        System.out.println("\n=== État final de la colonie ===");
-        colony.displayAllLycanthropes();
     }
 }
