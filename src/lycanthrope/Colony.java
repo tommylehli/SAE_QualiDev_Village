@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 import charac.Lycanthrope;
 import charac.Sex;
+import misc.SantaVillage;
 
 public class Colony {
     private static final double HUMAN_TRANSFORMATION_CHANCE = 0.15;
@@ -154,31 +155,31 @@ public class Colony {
         }
     }
 
-    public void transformRandomLycanthropesToHuman() {
+    public void transformRandomLycanthropesToHuman(SantaVillage village) {
         for (Pack pack : new ArrayList<>(packs)) {
             List<Lycanthrope> members = new ArrayList<>(pack.getLycanthropes());
             for (Lycanthrope member : members) {
                 if (random.nextDouble() < HUMAN_TRANSFORMATION_CHANCE) {
-                    member.transformToHuman();
+                    member.transformToHuman(village);
                 }
             }
         }
 
         for (Lycanthrope solitary : new ArrayList<>(solitaries)) {
-            if (random.nextDouble() < HUMAN_TRANSFORMATION_CHANCE && solitary.transformToHuman()) {
+            if (random.nextDouble() < HUMAN_TRANSFORMATION_CHANCE && solitary.transformToHuman(village)) {
                 solitaries.remove(solitary);
             }
         }
     }
 
-    public void simulateStep(int step, boolean isMatingSeason) {
+    public void simulateStep(int step, boolean isMatingSeason, SantaVillage village) {
         System.out.println("\n--- Tour de simulation #" + step + " ---");
         checkAndCreateNewPack();
         handleMatingSeason(isMatingSeason);
         evolvePackHierarchies();
         ageRandomLycanthropes();
         generateRandomHowls();
-        transformRandomLycanthropesToHuman();
+        transformRandomLycanthropesToHuman(village);
     }
 
     private List<Lycanthrope> collectAllLycanthropes() {
