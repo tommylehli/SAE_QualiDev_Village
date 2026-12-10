@@ -27,10 +27,11 @@ public class MagicSchool extends Building {
 
     @Override
     protected void performActivity(Character character) {
-        if (character instanceof FantasticCreature) {
+        if (character instanceof FantasticCreature fantasticCreature) {
+            fantasticCreature.beFantastic();
             System.out.println(character + " peut se comporter librement à l'école de magie " + getName());
         }
-        else {
+        else{
             System.out.println(character + " pratique la magie à l'école de magie " + getName());
         }
         setCleanliness(Cleanliness.MAUVAIS);

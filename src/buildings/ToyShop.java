@@ -28,7 +28,17 @@ public class ToyShop extends Building {
 
     @Override
     protected void performActivity(Character character) {
-        System.out.println(character + " se divertit dans le magasin à jouet " + getName());
+        if(character instanceof VisitingChild visitingChild){
+            visitingChild.haveFun();
+            System.out.println(character + " se divertit dans le magasin à jouet " + getName());
+
+        }
+        else if(character instanceof Elf elf) {
+            elf.haveFun();
+            System.out.println(character + " se divertit dans le magasin à jouet " + getName());
+
+        }
+        System.out.println(character + " ne peut pas se divertir dans le magasin à jouet " + getName());
         setCleanliness(Cleanliness.MAUVAIS);
     }
 }
