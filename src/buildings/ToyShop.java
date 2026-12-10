@@ -36,9 +36,10 @@ public class ToyShop extends Building {
         else if(character instanceof Elf elf) {
             elf.haveFun();
             System.out.println(character + " se divertit dans le magasin à jouet " + getName());
-
         }
-        System.out.println(character + " ne peut pas se divertir dans le magasin à jouet " + getName());
+        else {
+            System.out.println(character + " ne peut pas se divertir dans le magasin à jouet " + getName());
+        }
         setCleanliness(Cleanliness.MAUVAIS);
     }
 }
