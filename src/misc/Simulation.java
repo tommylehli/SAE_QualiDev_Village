@@ -35,6 +35,10 @@ import charac.VisitingChild;
 import lycanthrope.Colony;
 import lycanthrope.FatalEncounter;
 
+/**
+ * Contrôleur principal de la simulation reliant le village du Père Noël,
+ * la colonie de lycanthropes et le menu interactif du joueur.
+ */
 public class Simulation {
     //7 personnages * 100 magie max chacun = 700 au total (départ à 0)
     private static final int VICTORY_MAGIC_THRESHOLD = 500;
@@ -51,6 +55,12 @@ public class Simulation {
     private volatile boolean gameOver;
     private int turn;
 
+    /**
+     * Initialise la simulation avec un village et une colonie.
+     *
+     * @param village le village du Père Noël
+     * @param colony la colonie de lycanthropes
+     */
     public Simulation(SantaVillage village, Colony colony) {
         this.village = village;
         this.colony = colony;
@@ -60,6 +70,9 @@ public class Simulation {
         this.turn = 1;
     }
 
+    /**
+     * Lance la boucle principale de la simulation jusqu'à la fin de partie.
+     */
     public void start() {
         System.out.println("=== Bienvenue dans la simulation du Village du Père Noël ===");
         manual();
@@ -77,6 +90,9 @@ public class Simulation {
         closeResources();
     }
 
+    /**
+     * Affiche le manuel et les règles du jeu dans la console.
+     */
     public void manual() {
         System.out.println("\n--- Manuel d'utilisation ---");
         System.out.println("Objectif : maintenir la magie totale du village > "
@@ -86,17 +102,26 @@ public class Simulation {
                 + MAX_SANTA_ACTIONS_PER_TURN + " actions maximum.\n");
     }
 
+    /**
+     * Met fin à la simulation proprement.
+     */
     public void quit() {
         System.out.println("Fermeture de la simulation. À bientôt !");
         gameOver = true;
     }
 
+    /**
+     * Exécute automatiquement les activités des occupants dans chaque bâtiment.
+     */
     public void runAutomaticActivities() {
         System.out.println("[Activités automatiques] Les occupants s'activent dans les bâtiments...");
         village.runBuildingActivities();
         updateLivingSnowmen();
     }
 
+    /**
+     * Déclenche les événements aléatoires du village et de la colonie pour le tour courant.
+     */
     public void triggerRandomEvents() {
         System.out.println("[Événements aléatoires - Village]");
         village.randomlyUpdateCharactersState();
@@ -111,6 +136,9 @@ public class Simulation {
         colony.simulateStep(turn, isMatingSeason, village);
     }
 
+    /**
+     * Gère le tour interactif du Père Noël avec un nombre limité d'actions.
+     */
     public void santaTurn() {
         int remainingActions = MAX_SANTA_ACTIONS_PER_TURN;
 
@@ -165,6 +193,11 @@ public class Simulation {
         }
     }
 
+    /**
+     * Affiche le menu d'actions du Père Noël.
+     *
+     * @param remainingActions le nombre d'actions restantes pour ce tour
+     */
     public void displaySantaMenu(int remainingActions) {
         System.out.println("\n--- Menu du Père Noël (actions restantes : " + remainingActions + ") ---");
         System.out.println("1. Examiner un bâtiment");
@@ -178,6 +211,9 @@ public class Simulation {
         System.out.print("Votre choix : ");
     }
 
+    /**
+     * Vérifie les conditions de victoire ou de défaite selon la magie totale du village.
+     */
     public void checkEndConditions() {
         if (gameOver) {
             return;
@@ -197,6 +233,11 @@ public class Simulation {
         }
     }
 
+    /**
+     * Lit un entier valide saisi par l'utilisateur au clavier.
+     *
+     * @return l'entier saisi
+     */
     public int readInt() {
         while (!scanner.hasNextInt()) {
             scanner.next();
@@ -207,6 +248,9 @@ public class Simulation {
         return value;
     }
 
+    /**
+     * Ferme les ressources d'entrée à la fin de la simulation.
+     */
     public void closeResources() {
         scanner.close();
     }
@@ -316,6 +360,11 @@ public class Simulation {
         }
     }
 
+    /**
+     * Point d'entrée principal de l'application de simulation.
+     *
+     * @param args arguments de ligne de commande
+     */
     public static void main(String[] args) {
         SantaVillage village = new SantaVillage(2000, 50, Santa.getInstance(), new FatalEncounter());
 
