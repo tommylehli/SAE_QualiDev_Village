@@ -36,9 +36,10 @@ public class Playground extends Building{
         else if(character instanceof Elf elf){
             elf.haveFun();
             System.out.println(character + " se divertit dans l'aire de jeux " + getName());
-
         }
-        System.out.println(character + " ne peut pas se divertir dans l'aire de jeux " + getName());
+        else {
+            System.out.println(character + " ne peut pas se divertir dans l'aire de jeux " + getName());
+        }
         setCleanliness(Cleanliness.MAUVAIS);
     }
 }
