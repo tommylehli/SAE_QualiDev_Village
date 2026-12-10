@@ -7,6 +7,10 @@ import charac.Lycanthrope;
 import charac.Sex;
 import misc.SantaVillage;
 
+/**
+ * Représente une colonie de lycanthropes regroupant plusieurs meutes proches
+ * ainsi que des lycanthropes solitaires, et gère son évolution temporelle.
+ */
 public class Colony {
     private static final double HUMAN_TRANSFORMATION_CHANCE = 0.15;
 
@@ -16,6 +20,11 @@ public class Colony {
     private final Random random;
     private int packCounter;
 
+    /**
+     * Crée une nouvelle colonie de lycanthropes.
+     *
+     * @param name le nom de la colonie
+     */
     public Colony(String name) {
         this.name = name;
         this.packs = new ArrayList<>();
@@ -24,38 +33,76 @@ public class Colony {
         this.packCounter = 1;
     }
 
+    /**
+     * Retourne le nom de la colonie.
+     *
+     * @return le nom de la colonie
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Retourne une copie de la liste des meutes de la colonie.
+     *
+     * @return la liste des meutes
+     */
     public List<Pack> getPacks() {
         return new ArrayList<>(packs);
     }
 
+    /**
+     * Retourne une copie de la liste des lycanthropes solitaires.
+     *
+     * @return la liste des solitaires
+     */
     public List<Lycanthrope> getSolitaries() {
         return new ArrayList<>(solitaries);
     }
 
+    /**
+     * Ajoute une meute à la colonie.
+     *
+     * @param pack la meute à ajouter
+     */
     public void addPack(Pack pack) {
         if (pack != null && !packs.contains(pack)) {
             packs.add(pack);
         }
     }
 
+    /**
+     * Retire une meute de la colonie.
+     *
+     * @param pack la meute à retirer
+     */
     public void removePack(Pack pack) {
         packs.remove(pack);
     }
 
+    /**
+     * Ajoute un lycanthrope solitaire à la colonie.
+     *
+     * @param lycanthrope le lycanthrope solitaire à ajouter
+     */
     public void addSolitary(Lycanthrope lycanthrope) {
         if (lycanthrope != null && !solitaries.contains(lycanthrope)) {
             solitaries.add(lycanthrope);
         }
     }
 
+    /**
+     * Retire un lycanthrope solitaire de la colonie.
+     *
+     * @param lycanthrope le lycanthrope à retirer
+     */
     public void removeSolitary(Lycanthrope lycanthrope) {
         solitaries.remove(lycanthrope);
     }
 
+    /**
+     * Affiche tous les lycanthropes de toutes les meutes ainsi que les solitaires.
+     */
     public void displayAllLycanthropes() {
         System.out.println("=== Colonie : " + name + " ===");
         if (packs.isEmpty()) {
@@ -75,6 +122,11 @@ public class Colony {
         }
     }
 
+    /**
+     * Vérifie si au moins un mâle et une femelle solitaires sont réunis pour fonder une meute.
+     *
+     * @return {@code true} si une nouvelle meute a été créée, {@code false} sinon
+     */
     public boolean checkAndCreateNewPack() {
         Lycanthrope male = null;
         Lycanthrope female = null;
@@ -107,6 +159,11 @@ public class Colony {
         return true;
     }
 
+    /**
+     * Lance la reproduction dans toutes les meutes si c'est la saison des amours.
+     *
+     * @param isMatingSeason {@code true} si c'est la saison des amours
+     */
     public void handleMatingSeason(boolean isMatingSeason) {
         if (!isMatingSeason) {
             System.out.println("Ce n'est pas la saison des amours.");
@@ -118,6 +175,9 @@ public class Colony {
         }
     }
 
+    /**
+     * Fait évoluer naturellement la hiérarchie de chaque meute (perte de rang et déclaration des omégas).
+     */
     public void evolvePackHierarchies() {
         for (Pack pack : packs) {
             pack.decreaseRank();
@@ -126,6 +186,9 @@ public class Colony {
         System.out.println("La hiérarchie des meutes a évolué naturellement.");
     }
 
+    /**
+     * Fait vieillir aléatoirement un sous-ensemble de lycanthropes de la colonie.
+     */
     public void ageRandomLycanthropes() {
         List<Lycanthrope> all = collectAllLycanthropes();
         if (all.isEmpty()) {
@@ -139,6 +202,9 @@ public class Colony {
         }
     }
 
+    /**
+     * Génère des hurlements aléatoires parmi les lycanthropes de la colonie.
+     */
     public void generateRandomHowls() {
         List<Lycanthrope> all = collectAllLycanthropes();
         if (all.isEmpty()) {
@@ -154,6 +220,11 @@ public class Colony {
         }
     }
 
+    /**
+     * Transforme aléatoirement certains lycanthropes en humains et gère leur éventuel départ.
+     *
+     * @param village le village du Père Noël associé
+     */
     public void transformRandomLycanthropesToHuman(SantaVillage village) {
         for (Pack pack : new ArrayList<>(packs)) {
             List<Lycanthrope> members = new ArrayList<>(pack.getLycanthropes());
@@ -171,6 +242,13 @@ public class Colony {
         }
     }
 
+    /**
+     * Exécute un tour de simulation complet pour la colonie.
+     *
+     * @param step le numéro du tour
+     * @param isMatingSeason {@code true} si c'est la saison des amours
+     * @param village le village du Père Noël associé
+     */
     public void simulateStep(int step, boolean isMatingSeason, SantaVillage village) {
         System.out.println("\n--- Tour de simulation #" + step + " ---");
         checkAndCreateNewPack();

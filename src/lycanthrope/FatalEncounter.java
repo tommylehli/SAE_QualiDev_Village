@@ -9,6 +9,9 @@ import charac.Creature;
 import charac.Humanoid;
 import charac.Lycanthrope;
 
+/**
+ * Gère les rencontres funèbres entre créatures et humanoïdes au sein des bâtiments du village.
+ */
 public class FatalEncounter {
     private static final double BASE_ATTACK_CHANCE = 0.15;
     private static final double RESTING_BONUS = 0.40;
@@ -19,10 +22,19 @@ public class FatalEncounter {
 
     private final Random random;
 
+    /**
+     * Initialise le générateur aléatoire des rencontres funèbres.
+     */
     public FatalEncounter() {
         this.random = new Random();
     }
 
+    /**
+     * Tente de déclencher une rencontre funèbre dans un bâtiment donné.
+     *
+     * @param building le bâtiment concerné
+     * @return {@code true} si une attaque a eu lieu, {@code false} sinon
+     */
     public boolean trigger(Building building) {
         if (building == null || building.getOccupants().isEmpty()) {
             return false;
@@ -69,6 +81,12 @@ public class FatalEncounter {
         return true;
     }
 
+    /**
+     * Choisit un bâtiment au hasard dans le village et tente d'y déclencher une rencontre funèbre.
+     *
+     * @param buildings la liste des bâtiments du village
+     * @return {@code true} si une attaque a eu lieu, {@code false} sinon
+     */
     public boolean triggerRandomInVillage(List<Building> buildings) {
         if (buildings == null || buildings.isEmpty()) {
             return false;
