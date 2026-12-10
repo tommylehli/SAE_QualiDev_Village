@@ -270,6 +270,9 @@ public class SantaVillage {
         boolean success = destination.welcome(c);
         if (success) {
             System.out.println(c.getName() + " a été transféré vers " + destination.getName() + ".");
+            if (c instanceof LivingSnowman snowman){
+                snowman.resetTurnsInside();
+            }
         } else {
             if (previousBuilding != null) {
                 previousBuilding.welcome(c);
