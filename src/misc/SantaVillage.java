@@ -159,8 +159,8 @@ public class SantaVillage {
 
     public void triggerPrank() {
         List<Elf> elfPranksters = new ArrayList<>();
-        for (Elf e : elfPranksters) {
-            if(e instanceof Elf && e.isPrankster()) {
+        for (Character c : characters) {
+            if(c instanceof Elf e && e.isPrankster()) {
                 elfPranksters.add(e);
             }
         }
@@ -173,7 +173,15 @@ public class SantaVillage {
         }
 
         Elf chosenElf = elfPranksters.get(this.random.nextInt(elfPranksters.size()));
-        chosenElf.doPrank();
+        
+        Building elfBuilding = null;
+        for (Building b : buildings) {
+            if (b != null && b.getOccupants() != null && b.getOccupants().contains(chosenElf)) {
+                elfBuilding = b;
+                break;
+            }
+        }
+        chosenElf.doPrank(elfBuilding);
     }
 
     private int readIndex(Scanner scanner, int size) {
