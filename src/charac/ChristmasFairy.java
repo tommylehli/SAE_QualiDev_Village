@@ -1,6 +1,6 @@
 package charac;
 
-public class ChristmasFairy extends Humanoid implements FantasticCreature{
+public non-sealed class ChristmasFairy extends Humanoid implements FantasticCreature{
 
     public ChristmasFairy(String name, Sex sex, int age) {
         super(name, sex, age);

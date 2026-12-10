@@ -3,7 +3,7 @@ import buildings.Building;
 import java.util.List;
 import java.util.Random;
 
-public class Elf extends Humanoid implements FantasticCreature{
+public non-sealed class Elf extends Humanoid implements FantasticCreature{
     private boolean prankster;
 
     public Elf(String name, Sex sex, int age){

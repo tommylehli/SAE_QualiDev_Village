@@ -1,9 +1,13 @@
 package misc;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.Set;
 
 import buildings.Building;
 import buildings.CandyShop;
@@ -44,7 +48,7 @@ public class Simulation {
     private final Colony colony;
     private final Scanner scanner;
     private final Random random;
-    private boolean gameOver;
+    private volatile boolean gameOver;
     private int turn;
 
     public Simulation(SantaVillage village, Colony colony) {
@@ -59,6 +63,7 @@ public class Simulation {
     public void start() {
         System.out.println("=== Bienvenue dans la simulation du Village du Père Noël ===");
         manual();
+        startClockThread();
 
         while (!gameOver) {
             System.out.println("\n================ TOUR " + turn + " ================");
@@ -113,6 +118,13 @@ public class Simulation {
             displaySantaMenu(remainingActions);
             int choice = readInt();
 
+            try {
+                validateMenuChoice(choice, 0, 7);
+            } catch (VillageException e) {
+                System.out.println("Erreur : " + e.getMessage());
+                continue;
+            }
+
             switch (choice) {
                 case 1:
                     village.inspectBuilding(scanner);
@@ -137,6 +149,7 @@ public class Simulation {
                 case 6:
                     System.out.println("Magie totale actuelle : " + village.calculateTotalMagic());
                     village.displayCharacterCount();
+                    displaySortedMagicAndUniqueCharacters();
                     remainingActions--;
                     break;
                 case 7:
@@ -256,6 +269,43 @@ public class Simulation {
                 }
             }
         }
+    }
+
+    private void validateMenuChoice(int choice, int min, int max) throws VillageException {
+        if (choice < min || choice > max) {
+            throw new VillageException("Choix hors limites (" + min + " à " + max + ").");
+        }
+    }
+
+    private void displaySortedMagicAndUniqueCharacters() {
+        Set<Character> uniqueCharacters = new HashSet<>(village.getCharacters());
+        VillageUtils.displayCollection(uniqueCharacters, "Personnages uniques (HashSet + Iterator) :");
+
+        List<Character> sorted = VillageUtils.sortCharactersByMagicDesc(village.getCharacters());
+        System.out.println("Classement par magie décroissante :");
+        for (Character c : sorted) {
+            System.out.println("  - " + c.getName() + " : " + c.getMagic() + " magie");
+        }
+    }
+
+    private void startClockThread() {
+        Thread clockThread = new Thread(() -> {
+            while (!gameOver) {
+                for (Building b : village.getBuildings()) {
+                    if (b instanceof ClockTower tower) {
+                        tower.setTime(LocalTime.now());
+                    }
+                }
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+        }, "ClockTower-Thread");
+        clockThread.setDaemon(true);
+        clockThread.start();
     }
 
     private void updateClockTowerMagic(int totalMagic) {

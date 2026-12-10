@@ -2,7 +2,7 @@ package charac;
 import lycanthrope.Pack;
 import misc.SantaVillage;
 
-public class Lycanthrope extends Creature implements FantasticCreature{
+public non-sealed class Lycanthrope extends Creature implements FantasticCreature{
     public enum Category {
         JUNIOR(5),
         ADULT(15),

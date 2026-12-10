@@ -1,6 +1,6 @@
 package charac;
 
-public class NorthSpirit extends Creature implements FantasticCreature{
+public non-sealed class NorthSpirit extends Creature implements FantasticCreature{
 
     public NorthSpirit(String name, Sex sex, int age) {
         super(name, sex, age);
