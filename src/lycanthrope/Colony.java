@@ -9,7 +9,6 @@ import misc.SantaVillage;
 
 public class Colony {
     private static final double HUMAN_TRANSFORMATION_CHANCE = 0.15;
-    private static final double LEAVE_PACK_CHANCE = 0.50;
 
     private final String name;
     private final List<Pack> packs;

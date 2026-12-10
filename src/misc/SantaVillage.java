@@ -168,10 +168,6 @@ public class SantaVillage {
             return;
         }
 
-        if (this.random == null) {
-            this.random = new Random();
-        }
-
         Elf chosenElf = elfPranksters.get(this.random.nextInt(elfPranksters.size()));
         
         Building elfBuilding = null;

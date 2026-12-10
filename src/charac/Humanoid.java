@@ -2,8 +2,6 @@ package charac;
 
 import java.util.ArrayList;
 import java.util.List;
-import buildings.*;
-
 
 public class Humanoid extends Character {
     private static final List<Humanoid> instances = new ArrayList<>();

@@ -3,8 +3,6 @@ package charac;
 import java.util.ArrayList;
 import java.util.List;
 
-import buildings.Building;
-
 public class Creature extends Character {
     private static final List<Creature> instances = new ArrayList<>();
 
