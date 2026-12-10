@@ -26,11 +26,11 @@ public class AlphaCouple {
         System.out.println("Alpha Couple : ");
         if (maleAlpha != null) {
             System.out.println("Male Alpha:");
-            maleAlpha.displayCharacteristics();   //méthode de la classe Lycanthrope
+            maleAlpha.displayCharacteristics();
         }
         if (femaleAlpha != null) {
             System.out.println("Female Alpha:");
-            femaleAlpha.displayCharacteristics();   //méthode de la classe Lycanthrope
+            femaleAlpha.displayCharacteristics();
         }  
     }
 
