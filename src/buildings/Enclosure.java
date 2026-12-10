@@ -37,6 +37,7 @@ public class Enclosure extends Building {
 
     @Override
     protected void performActivity(Character character) {
+        character.restChar();
         System.out.println(character + " se repose dans l'enclos " + getName());
         setCleanliness(Cleanliness.MAUVAIS);
     }

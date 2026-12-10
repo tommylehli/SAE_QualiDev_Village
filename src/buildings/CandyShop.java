@@ -26,6 +26,7 @@ public class CandyShop extends Building {
 
     @Override
     protected void performActivity(Character character) {
+        character.eatFood(null);;
         System.out.println(character + " se restaure dans le " + getName());
         setCleanliness(Cleanliness.MAUVAIS);
     }

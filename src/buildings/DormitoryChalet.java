@@ -47,6 +47,7 @@ public class DormitoryChalet extends Building {
 
     @Override
     protected void performActivity(Character character) {
+        character.restChar();
         System.out.println(character + " se repose dans le chalet " + getName());
     }
 }
