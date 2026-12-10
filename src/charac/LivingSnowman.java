@@ -30,6 +30,4 @@ public class LivingSnowman extends Creature implements FantasticCreature{
     public void emitSound(){
         System.out.println("Brrrrr (" + this.getClass() + ")");
     }
-
-    // Implémenté methode qui vérifie si LivingSnowman reste trop longtemps a l'intérieur
 }
