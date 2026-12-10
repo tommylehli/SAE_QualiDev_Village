@@ -144,4 +144,9 @@ public abstract class Character {
     }
 
     public abstract void emitSound();
+
+    @Override
+    public String toString() {
+        return name;
     }
+}
