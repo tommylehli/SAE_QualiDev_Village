@@ -130,7 +130,7 @@ public class SantaVillage {
         int affectedCount = Math.max(1, random.nextInt(Math.max(2, characters.size() / 2 + 1)));
         for (int i = 0; i < affectedCount; i++) {
             Character c = characters.get(random.nextInt(characters.size()));
-            c.randomlyModifyState(random);   //ajouter un random dans la classe Character
+            c.randomlyModifyState(random);
         }
     }
 
