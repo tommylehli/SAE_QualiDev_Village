@@ -1,6 +1,5 @@
 package charac;
 import lycanthrope.Pack;
-import misc.Santa;
 import misc.SantaVillage;
 
 public class Lycanthrope extends Creature implements FantasticCreature{
