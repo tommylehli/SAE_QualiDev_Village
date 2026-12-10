@@ -68,6 +68,28 @@ public class SantaVillage {
         return true;
     }
 
+    public boolean deleteCharacter(Character character){
+        if (character == null) {
+            return false;
+        }
+
+        boolean removedFromVillage = characters.remove(character);
+        boolean removedFromBuildings = false;
+
+        for (Building b : buildings) {
+            if (b != null && b.getOccupants() != null && b.removeCharacter(character)) {
+                removedFromBuildings = true;
+            }
+        }
+
+        if (removedFromVillage || removedFromBuildings) {
+            System.out.println(character.getName() + " a été supprimé du village.");
+            return true;
+        }
+
+        return false;
+    }    
+
     public int calculateOccupiedArea() {
         int total = 0;
         for (Building b : buildings) {
@@ -135,10 +157,23 @@ public class SantaVillage {
         c.isNoisy();
     }
 
-    public void triggerPranksterElvesPranks() {
-        for (Character c : characters) {
-            c.experienceRandomPrank(random);   //à mettre dans la Classe Elf (lutin farceur)
+    public void triggerPrank() {
+        List<Elf> elfPranksters = new ArrayList<>();
+        for (Elf e : elfPranksters) {
+            if(e instanceof Elf && e.isPrankster()) {
+                elfPranksters.add(e);
+            }
         }
+        if (elfPranksters.isEmpty()) {
+            return;
+        }
+
+        if (this.random == null) {
+            this.random = new Random();
+        }
+
+        Elf chosenElf = elfPranksters.get(this.random.nextInt(elfPranksters.size()));
+        chosenElf.doPrank();
     }
 
     private int readIndex(Scanner scanner, int size) {
