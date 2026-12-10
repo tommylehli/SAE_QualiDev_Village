@@ -1,5 +1,7 @@
 package charac;
 import lycanthrope.Pack;
+import misc.Santa;
+import misc.SantaVillage;
 
 public class Lycanthrope extends Creature implements FantasticCreature{
     public enum Category {
@@ -145,6 +147,67 @@ public class Lycanthrope extends Creature implements FantasticCreature{
         System.out.println("Pack: " + (pack != null ? pack.getName() : "solitaire"));
     }
 
+    public boolean transformToHuman() {
+        System.out.println(getName() + " se transforme en humain !");
+
+        double leaveChance = Math.clamp(getLevel() / 100.0, 0.1, 0.9);
+
+        if (Math.random() < leaveChance) {
+            if (pack != null) {
+                String packName = pack.getName();
+                pack.removeL(this); // Détache le lycanthrope et réorganise la meute si c'était un alpha
+                System.out.println(getName() + " quitte définitivement la meute " + packName + ".");
+                SantaVillage.deleteCharacter(this);
+
+            } else {
+                System.out.println(getName() + " quitte définitivement la colonie.");
+                SantaVillage.deleteCharacter(this);
+            }
+            return true;
+        }
+
+        System.out.println(getName() + " reste finalement dans sa meute.");
+        return false;
+    }
+
+    public void attemptDomination(Lycanthrope target) {
+        if (target == null || target == this) {
+            return;
+        }
+
+        if (pack != null && pack.getAlphaCouple() != null
+                && pack.getAlphaCouple().getFemaleAlpha() == target) {
+            System.out.println(getName() + " ne peut pas dominer la femelle alpha.");
+            return;
+        }
+
+        if (this.getForce() + this.getImpetuosity() < target.getForce()) {
+            System.out.println(getName() + " n'ose pas défier " + target.getName() + ".");
+            return;
+        }
+
+        boolean targetIsAlphaMale = (pack != null && pack.getAlphaCouple() != null
+                && pack.getAlphaCouple().getMaleAlpha() == target);
+
+        if (this.getLevel() > target.getLevel() || target.getRank() == DominationRank.OMEGA) {
+            System.out.println(getName() + " domine " + target.getName() + " !");
+            this.dominate();
+            target.getDominated();
+
+            DominationRank tempRank = this.rank;
+            this.setRank(target.getRank());
+            target.setRank(tempRank);
+
+            if (targetIsAlphaMale && this.getSex() == Sex.MALE && this.category == Category.ADULT) {
+                pack.couple(this);
+            }
+
+        } else {
+            System.out.println(target.getName() + " se montre agressif envers " + getName() + " !");
+            target.getDominated();
+        }
+    }
+
     @Override
     public void beFantastic(){
         increaseMagic(20);
@@ -152,5 +215,8 @@ public class Lycanthrope extends Creature implements FantasticCreature{
         decreaseHunger(10);
     }
 
-
+    @Override
+    public void emitSound(){
+        System.out.println("Awoooo (" + this.getClass() + ")");
+    }
 }

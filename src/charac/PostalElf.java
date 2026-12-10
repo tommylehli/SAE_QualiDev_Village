@@ -11,4 +11,9 @@ public class PostalElf extends Humanoid{
         decreaseEnergy(10);
         decreaseHunger(5);
     }
+
+    @Override
+    public void emitSound(){
+        System.out.println("Yahoo (" + this.getClass() + ")");
+    }
 }

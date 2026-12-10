@@ -1,5 +1,7 @@
 package charac;
 
+import java.awt.datatransfer.SystemFlavorMap;
+
 public class ChristmasFairy extends Humanoid implements FantasticCreature{
 
     public ChristmasFairy(String name, Sex sex, int age) {
@@ -17,5 +19,10 @@ public class ChristmasFairy extends Humanoid implements FantasticCreature{
         increaseMagic(10);
         decreaseEnergy(10);
         decreaseHunger(5);
+    }
+
+    @Override
+    public void emitSound(){
+        System.out.println("Yaaa (" + this.getClass() + ")");
     }
 }

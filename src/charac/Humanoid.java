@@ -19,17 +19,7 @@ public class Humanoid extends Character {
             else human.decreaseMagic(amount);
         }
     }
-
     @Override
-    public void emitSound() {
-    } //propre a chaque type de humanoïde
-
-    @Override
-    public void moveChar(Building building) {
+    public void emitSound(){
     }
-
-    @Override
-    public void restoreChar() {
-    }
-
 }

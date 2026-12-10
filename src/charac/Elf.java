@@ -1,15 +1,22 @@
 package charac;
+import buildings.Building;
+import java.util.List;
+import java.util.Random;
 
 public class Elf extends Humanoid implements FantasticCreature{
-    private boolean isPrankster;
+    private boolean prankster;
 
     public Elf(String name, Sex sex, int age){
         super(name, sex, age);
-        this.isPrankster = false;
+        this.prankster = false;
     }
 
     public void switchMode(){
-        this.isPrankster = !isPrankster;
+        this.prankster = !prankster;
+    }
+
+    public boolean isPrankster(){
+        return prankster;
     }
 
     public void haveFun(){
@@ -31,11 +38,24 @@ public class Elf extends Humanoid implements FantasticCreature{
         decreaseHunger(10);
     }
 
-    public void doPrank(String prankName){
-        if (!isPrankster) return;
-        System.out.println("Un lutin farceur a fait une farce: " + prankName);
-        // À changer, qu'augmenter les humains qui ne sont pas au travail
-        Humanoid.changeMagicAll(5, true);
-        Creature.changeMagicAll(5, false);
+    @Override
+    public void emitSound(){
+        System.out.println("Teeheehee (" + this.getClass() + ")");
+    }
+
+
+    private static final String[] PRANKS = {
+            "lait magique", "soupe au bas", "papier toilette roulé", "yeux remuants", "tyrolienne"
+    };
+
+    public void doPrank(Building building){
+        if (!isPrankster()) return;
+        Random ran = new Random();
+        System.out.println("Un lutin farceur a fait une farce: " + PRANKS[ran.nextInt(PRANKS.length)]);
+        List<Character> characters = building.getOccupants();
+        for (Character character: characters){
+            if (character instanceof Humanoid && character!=this) {Humanoid.changeMagicAll(5, true);}
+            else if (character instanceof Creature) {Creature.changeMagicAll(5, false);}
+        }
     }
 }
