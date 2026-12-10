@@ -224,19 +224,16 @@ public class SantaVillage {
 
         if (previousBuilding == destination) {
             destination.welcome(c);
-            c.moveChar(destination);
             System.out.println(c.getName() + " est déjà dans " + destination.getName() + ".");
             return;
         }
 
         boolean success = destination.welcome(c);
         if (success) {
-            c.moveChar(destination);
             System.out.println(c.getName() + " a été transféré vers " + destination.getName() + ".");
         } else {
             if (previousBuilding != null) {
                 previousBuilding.welcome(c);
-                c.moveChar(previousBuilding);
             }
             System.out.println("Transfert refusé par le bâtiment " + destination.getName() + ".");
         }

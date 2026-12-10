@@ -1,6 +1,5 @@
 package charac;
 
-import buildings.Building;
 import misc.Food;
 import java.util.Random;
 
