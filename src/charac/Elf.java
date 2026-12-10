@@ -1,6 +1,6 @@
 package charac;
 
-public class Elf extends Humanoid{
+public class Elf extends Humanoid implements FantasticCreature{
     private boolean isPrankster;
 
     public Elf(String name, Sex sex, int age){
@@ -24,6 +24,7 @@ public class Elf extends Humanoid{
         decreaseHunger(5);
     }
 
+    @Override
     public void beFantastic(){
         increaseMagic(20);
         decreaseEnergy(15);

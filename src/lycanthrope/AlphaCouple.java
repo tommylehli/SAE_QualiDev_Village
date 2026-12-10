@@ -34,11 +34,10 @@ public class AlphaCouple {
         }  
     }
 
-    public List<Lycanthrope> reproduce(){
+    public List<Lycanthrope> reproduce(Pack pack){
         if (maleAlpha == null || femaleAlpha == null) {
             return new ArrayList<>();
         }
-        Pack pack = maleAlpha.getPack();
 
         int nbJuniors = ThreadLocalRandom.current().nextInt(1, 8); // 1 to 7
         List<Lycanthrope> offspring = new ArrayList<>(nbJuniors);
@@ -47,7 +46,7 @@ public class AlphaCouple {
             Sex sex = ThreadLocalRandom.current().nextBoolean() ? Sex.MALE : Sex.FEMALE;
             int initForce = Math.max(1, (maleAlpha.getForce() + femaleAlpha.getForce()) / 2);
             int impetuosity = ThreadLocalRandom.current().nextInt(1, 21);
-            Lycanthrope junior = new Lycanthrope("", sex, 1, Lycanthrope.Category.JUNIOR, charac.DominationRank.BETA, initForce, impetuosity, pack);
+            Lycanthrope junior = new Lycanthrope("Junior-" + pack + "-" + i, sex, 1, Lycanthrope.Category.JUNIOR, charac.DominationRank.BETA, initForce, impetuosity, pack);
             pack.addJunior(junior);
             offspring.add(junior);
         }

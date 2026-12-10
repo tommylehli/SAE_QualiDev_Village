@@ -1,7 +1,7 @@
 package charac;
 import lycanthrope.Pack;
 
-public class Lycanthrope extends Creature{
+public class Lycanthrope extends Creature implements FantasticCreature{
     public enum Category {
         JUNIOR(5),
         ADULT(15),
@@ -145,6 +145,7 @@ public class Lycanthrope extends Creature{
         System.out.println("Pack: " + (pack != null ? pack.getName() : "solitaire"));
     }
 
+    @Override
     public void beFantastic(){
         increaseMagic(20);
         decreaseEnergy(15);

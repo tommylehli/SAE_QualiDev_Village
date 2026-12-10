@@ -51,6 +51,9 @@ public class Pack {
     public void newHierarchy(List<Lycanthrope> candidates){
         lycanthropes.clear();
         lycanthropes.addAll(candidates);
+        for (Lycanthrope l : lycanthropes) {
+            l.attachPack(this);
+        }
 
         Lycanthrope strongestMale = null;
         for (Lycanthrope l : lycanthropes) {
@@ -97,7 +100,7 @@ public class Pack {
 
     public void initiateReproduction(boolean matingSeason){
         if(matingSeason && alphaCouple != null){
-            alphaCouple.reproduce();
+            alphaCouple.reproduce(this);
         }
     }
 
@@ -165,5 +168,10 @@ public class Pack {
 
     public void removeL(Lycanthrope l){
         lycanthropes.remove(l);
+        l.attachPack(null);
+        if (alphaCouple != null && (alphaCouple.getMaleAlpha() == l || alphaCouple.getFemaleAlpha() == l)) {
+            alphaCouple = null;
+            newHierarchy(new ArrayList<>(lycanthropes));
+        }
     }
 }
